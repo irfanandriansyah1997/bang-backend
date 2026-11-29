@@ -43,6 +43,19 @@ func TestRequestID_KeepsTheIDFromTheClient(t *testing.T) {
 	}
 }
 
+func TestRequestID_KeepsAnIDOf64Characters(t *testing.T) {
+	id := strings.Repeat("a123-uyg", 8)
+
+	req := get("/")
+	req.Header.Set("X-Request-ID", id)
+
+	seen, _ := serve(t, RequestID, req)
+
+	if seen != id {
+		t.Errorf("id in context = %q, want the 64-character id to be kept", seen)
+	}
+}
+
 func TestRequestID_CreatesOneWhenMissing(t *testing.T) {
 	seen, rec := serve(t, RequestID, get("/"))
 
