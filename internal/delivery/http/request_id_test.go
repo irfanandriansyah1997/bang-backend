@@ -106,6 +106,7 @@ func TestClient_GoesToTheLogLines(t *testing.T) {
 		{header: "web", want: `"sdc":{"client":"web"}`},
 		{header: "android", want: `"sdc":{"client":"android"}`},
 		{header: "ios", want: `"sdc":{"client":"ios"}`},
+		{header: "desktop", want: `"sdc":{"client":"unknown"}`},
 		{header: "", want: `"sdc":{"client":"unknown"}`},
 	}
 
